@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Merry Christmas - Namamasko</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #071b16, #155337);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+}
+
+h1 {
+  color: #ffe9a6;
+  font-size: clamp(32px, 8vw, 52px);
+  text-shadow: 0 0 15px gold;
+}
+
+/* Christmas lights */
+
+.wire {
+  height: 65px;
+  border-top: 4px solid #222;
+  border-radius: 50%;
+  display: flex;
+  justify-content: space-around;
+  margin-top: 35px;
+}
+
+.bulb {
+  width: 18px;
+  height: 25px;
+  border-radius: 50%;
+  background: #444;
+  margin-top: -4px;
+}
+
+body.on .bulb:nth-child(odd) {
+  background: red;
+  box-shadow: 0 0 20px red;
+}
+
+body.on .bulb:nth-child(even) {
+  background: yellow;
+  box-shadow: 0 0 20px yellow;
+}
+
+/* Switch */
+
+.switch {
+  width: 70px;
+  height: 115px;
+  background: #eee;
+  border: 5px solid #aaa;
+  border-radius: 12px;
+  margin: 20px auto;
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  width: 40px;
+  height: 45px;
+  background: #777;
+  border-radius: 7px;
+  transition: .3s;
+}
+
+body.on .toggle { top: 55px; }
+
+/* Gift boxes */
+
+#giftArea, #result { display: none; }
+
+.gifts {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 35px auto;
+  flex-wrap: wrap;
+}
+
+.gift {
+  width: 100px;
+  height: 110px;
+  background: #c62828;
+  border: none;
+  border-radius: 8px;
+  position: relative;
+  cursor: pointer;
+  font-size: 55px;
+  transition: .3s;
+}
+
+.gift:nth-child(2) { background: #16834a; }
+.gift:nth-child(3) { background: #bd9221; }
+
+.gift:hover {
+  transform: translateY(-10px) scale(1.08);
+}
+
+.gift::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 100%;
+  background: gold;
+  left: 43px;
+  top: 0;
+}
+
+.gift span {
+  position: relative;
+  z-index: 2;
+}
+
+/* Result */
+
+#result {
+  background: #fff1c4;
+  color: #173c29;
+  padding: 25px;
+  border-radius: 15px;
+  margin-top: 25px;
+  animation: appear .5s;
+}
+
+#result h2 {
+  color: #174d32;
+}
+
+#result h1 {
+  color: #174d32;
+  text-shadow: none;
+  font-size: 45px;
+}
+
+#result p {
+  color: #173c29;
+  line-height: 1.6;
+  font-size: 18px;
+}
+
+#result button {
+  background: #174d32;
+  color: white;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>🎄 Merry Christmas! 🎄</h1>
+
+  <div class="wire">
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+    <div class="bulb"></div>
+  </div>
+
+  <!-- Switch -->
+  <div id="switchArea">
+    <p>Pindutin ang switch para magpatuloy!</p>
+
+    <div class="switch" onclick="turnOn()">
+      <div class="toggle"></div>
+    </div>
+  </div>
+
+  <!-- Gift boxes -->
+  <div id="giftArea">
+    <h2>🎅 Namamasko po!</h2>
+    <p>Pumili ng isang regalo. Good luck! 🎁</p>
+
+    <div class="gifts">
+      <button class="gift" onclick="choose(0)">🎁</button>
+      <button class="gift" onclick="choose(1)">🎁</button>
+      <button class="gift" onclick="choose(2)">🎁</button>
+    </div>
+  </div>
+
+  <!-- Result -->
+  <div id="result">
+    <h2>🎉 CONGRATULATIONS!</h2>
+    <h1 id="amount"></h1>
+    <p id="reason"></p>
+
+    <button onclick="location.reload()">
+      Play Again 🎄
+    </button>
+  </div>
+
+</div>
+
+<script>
+
+let prizes = [];
+
+function turnOn() {
+  document.body.classList.add("on");
+
+  document.getElementById("switchArea").style.display = "none";
+  document.getElementById("giftArea").style.display = "block";
+
+  // Random arrangement
+  prizes = [500, 1000, 1500];
+
+  for (let i = prizes.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [prizes[i], prizes[j]] = [prizes[j], prizes[i]];
+  }
+}
+
+function choose(index) {
+
+  const amount = prizes[index];
+
+  const reasons = {
+    500: "Alam ko naman na deserve mo yang nakuha mo. Dahil diyan, bigyan mo ako ng 500! 😂",
+    
+    1000: "Wow, you are so lucky! Dahil diyan, sendan mo ako ng 1000! 😂",
+    
+    1500: "Congratulations! Dahil diyan, bibigyan mo ako ng 1500! 🎉"
+  };
+
+  document.getElementById("giftArea").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("amount").innerText =
+    "₱" + amount.toLocaleString("en-PH");
+
+  document.getElementById("reason").innerText =
+    reasons[amount];
+}
+
+</script>
+
+</body>
+</html>
